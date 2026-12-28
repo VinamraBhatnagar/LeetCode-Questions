@@ -1,20 +1,21 @@
 class Solution {
     public int majorityElement(int[] nums) {
         int n=nums.length;
-        HashMap<Integer,Integer>map=new HashMap<>();
+        int candidate=0;
+        int vote=0;
         for(int i=0;i<n;i++){
-            if(map.containsKey(nums[i])){
-                map.put(nums[i],map.get(nums[i])+1);
+            if(vote==0){
+                candidate=nums[i];
+                vote++;
+            }
+            else if(candidate==nums[i]){
+                vote++;
             }
             else{
-                map.put(nums[i],1);
+                vote--;
             }
+
         }
-        for(Map.Entry<Integer,Integer>entry:map.entrySet()){
-            if(entry.getValue()>n/2){
-                return entry.getKey();
-            }
-        }
-        return 0;
+        return candidate;
     }
 }
